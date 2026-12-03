@@ -1,12 +1,19 @@
 package main.java.VillageNoel;
 
 public class AireDeJeux extends Batiment{
+	
 	public AireDeJeux(double superficie, int capacite_accueil) {
-		super(superficie, capacite_accueil);
+		super(superficie, capacite_accueil, false);
 	}
+
 	@Override
-	public boolean accepte(Personnage p) {
+	public Boolean accepter(Personnage p) {
 		return true;
+	}
+
+	@Override
+	public double getProba(){
+		return 0.75;
 	}
 }
 

@@ -1,11 +1,18 @@
 package main.java.VillageNoel;
 
 public class Confiseries extends Batiment{
+	
 	public Confiseries(double superficie, int capacite_accueil) {
-		super(superficie, capacite_accueil);
+		super(superficie, capacite_accueil,true);
 	}
+
 	@Override
-	public boolean accepte(Personnage p) {
+	public Boolean accepter(Personnage p) {
 		return true;
+	}
+
+	@Override
+	public double getProba(){
+		return 0.75;
 	}
 }
