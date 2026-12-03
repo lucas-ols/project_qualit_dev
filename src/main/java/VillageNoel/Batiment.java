@@ -7,14 +7,14 @@ public abstract class Batiment implements MagieNoel{
     
     private double superficie;
     private int capacite_accueil;
-    private String degre_proprete;
+    private Propreter degre_proprete;
     private Boolean interieur;
     private List<Personnage> personnages_presents;
 
     public Batiment(double superficie, int capacite_accueil, Boolean interieur) {
         this.superficie = superficie;
         this.capacite_accueil = capacite_accueil;
-        this.degre_proprete = "bon";
+        this.degre_proprete = Propreter.BON;
         this.interieur = interieur;
         this.personnages_presents = new ArrayList<>();
     }
@@ -27,7 +27,7 @@ public abstract class Batiment implements MagieNoel{
         return this.capacite_accueil;
     }
 
-    public String getDegreProprete(){
+    public Propreter getDegreProprete(){
         return this.degre_proprete;
     }
 
@@ -91,9 +91,37 @@ public abstract class Batiment implements MagieNoel{
     }
     
     public void entretien() {
-    	if(this.degre_proprete == "mauvais" && this.personnages_presents.isEmpty() ) {
-    		this.degre_proprete = "bon";
+    	if(this.degre_proprete == Propreter.MAUVAIS && this.personnages_presents.isEmpty() ) {
+    		this.degre_proprete = Propreter.BON;
     		System.out.println("le batiment a ete entretenu");
     	}
     }
+
+    public abstract double getProba();
+
+    public void changerPropreter(){
+        double proba = this.getProba();
+        if(Math.random()<proba){
+            switch (degre_proprete) {
+                case BON:
+                    this.degre_proprete = Propreter.CORRECT;
+                    break;
+            
+                case CORRECT:
+                    this.degre_proprete = Propreter.MAUVAIS;
+                    break;
+
+                case MAUVAIS:
+                    break;
+            }
+        }
+    }
+
+    public void seDivertir(){
+    	for (Personnage p : personnages_presents) {
+            p.activitee();
+        }
+
+    }
+
 }

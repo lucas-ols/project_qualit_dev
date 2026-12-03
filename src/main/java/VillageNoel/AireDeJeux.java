@@ -10,5 +10,10 @@ public class AireDeJeux extends Batiment{
 	public Boolean accepter(Personnage p) {
 		return true;
 	}
+
+	@Override
+	public double getProba(){
+		return 0.75;
+	}
 }
 

@@ -16,4 +16,9 @@ public final class MaisonDuPereNoel extends Batiment{
 	public static MaisonDuPereNoel getInstance() {
 		return MAISON;
 	}
+
+	@Override
+	public double getProba(){
+		return 0.10;
+	}
 }

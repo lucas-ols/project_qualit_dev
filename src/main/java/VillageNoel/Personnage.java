@@ -73,7 +73,7 @@ public abstract class Personnage {
 		
 	} 
 	
-	public void magie() {
+	public void activitee() {
 		
 	} 
 	

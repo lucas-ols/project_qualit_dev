@@ -23,7 +23,7 @@ public class Reserve extends Batiment{
 	));
 
 	public void diminu(Nourriture n){
-		Stock.put(n, Stock.get(n) + 1);
+		Stock.put(n, Stock.get(n) - 1);
 	}
 
 	public Boolean enStock(Nourriture n){
@@ -44,5 +44,9 @@ public class Reserve extends Batiment{
 		return false;
 	}
 
+	@Override
+	public double getProba(){
+		return 0.00;
+	}
 
 }

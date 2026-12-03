@@ -23,4 +23,9 @@ public class Ateliers extends Batiment{
 		
 		
 	}
+
+	@Override
+	public double getProba(){
+		return 0.50;
+	}
 }

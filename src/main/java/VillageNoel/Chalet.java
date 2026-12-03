@@ -26,4 +26,9 @@ public class Chalet extends Batiment{
 		}
 		return false;
 	}
+
+	@Override
+	public double getProba(){
+		return 0.20;
+	}
 }

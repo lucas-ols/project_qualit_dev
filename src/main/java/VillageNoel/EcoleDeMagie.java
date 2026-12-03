@@ -8,6 +8,16 @@ public class EcoleDeMagie extends Batiment{
 
 	@Override
 	public Boolean accepter(Personnage p) {
-		return true;
+		if(!p.estHumanoide()) {
+			System.out.println("bienvenu a l'école");
+			return true;
+		}
+		System.out.println("l'école est accessible que au creature");
+		return false;
+	}
+
+	@Override
+	public double getProba(){
+		return 0.75;
 	}
 }
