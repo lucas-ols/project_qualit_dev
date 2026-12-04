@@ -1,7 +1,10 @@
-package main.java.VillageNoel;
+package main.java.VillageNoel.Batimens;
 
 import java.util.HashMap;
 import java.util.Map;
+
+import main.java.VillageNoel.Enum.Nourriture;
+import main.java.VillageNoel.Personage.Personnage;
 
 public class Reserve extends Batiment{
 	private static final int capacite_accueil = 0;

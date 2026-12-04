@@ -1,16 +1,18 @@
-package main.java.VillageNoel;
+package main.java.VillageNoel.Batimens;
 
-public class Ateliers extends Batiment{
-	
-	public Ateliers(double superficie, int capacite_accueil) {
+import main.java.VillageNoel.Personage.Personnage;
+
+public class BureauxDePoste extends Batiment{
+
+	public BureauxDePoste(double superficie, int capacite_accueil) {
 		super(superficie, capacite_accueil, true);
 	}
 
 	@Override
 	public Boolean accepter(Personnage p) {
 		if(p.estHumanoide()) {
-			if(p.getClass().getSimpleName() == "Lutins" || p.getClass().getSimpleName() == "FeesDeNoel") {
-				System.out.println("bienvenu a l'atelier petit " + p.getClass().getSimpleName());
+			if(p.getClass().getSimpleName() == "ElfesPostiers") {
+				System.out.println("bienvenu au ureau de poste");
 				return true;
 			}else {
 				System.out.println("l'acces vous est interdis");
@@ -20,8 +22,6 @@ public class Ateliers extends Batiment{
 			System.out.println("seule les humanoide peuvent rentrée");
 			return false;
 		}
-		
-		
 	}
 
 	@Override

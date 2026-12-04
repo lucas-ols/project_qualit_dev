@@ -1,7 +1,11 @@
-package main.java.VillageNoel;
+package main.java.VillageNoel.Batimens;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import main.java.VillageNoel.Enum.Propreter;
+import main.java.VillageNoel.Interface.MagieNoel;
+import main.java.VillageNoel.Personage.Personnage;
 
 public abstract class Batiment implements MagieNoel{
     

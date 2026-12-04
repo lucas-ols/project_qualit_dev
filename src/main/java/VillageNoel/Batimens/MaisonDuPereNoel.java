@@ -1,4 +1,6 @@
-package main.java.VillageNoel;
+package main.java.VillageNoel.Batimens;
+
+import main.java.VillageNoel.Personage.Personnage;
 
 public final class MaisonDuPereNoel extends Batiment{
 	

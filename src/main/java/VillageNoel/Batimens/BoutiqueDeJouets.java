@@ -1,4 +1,6 @@
-package main.java.VillageNoel;
+package main.java.VillageNoel.Batimens;
+
+import main.java.VillageNoel.Personage.Personnage;
 
 public class BoutiqueDeJouets extends Batiment{
 	public BoutiqueDeJouets(double superficie, int capacite_accueil) {

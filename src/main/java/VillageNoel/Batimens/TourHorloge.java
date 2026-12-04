@@ -1,6 +1,8 @@
-package main.java.VillageNoel;
+package main.java.VillageNoel.Batimens;
 
 import java.util.ArrayList;
+
+import main.java.VillageNoel.Personage.Personnage;
 
 public final class TourHorloge extends Batiment{
 	

@@ -1,4 +1,4 @@
-package main.java.VillageNoel;
+package main.java.VillageNoel.Enum;
 
 /**
  * Sexe d'un personnage.

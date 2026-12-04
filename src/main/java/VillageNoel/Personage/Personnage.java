@@ -1,4 +1,8 @@
-package main.java.VillageNoel;
+package main.java.VillageNoel.Personage;
+
+import main.java.VillageNoel.Batimens.Batiment;
+import main.java.VillageNoel.Enum.Nourriture;
+import main.java.VillageNoel.Enum.Sexe;
 
 public abstract class Personnage {
 
@@ -46,6 +50,10 @@ public abstract class Personnage {
 	public int getMagieNoel() {
 		return this.magie_noel;
 	}
+
+	public Batiment getBatiment() {
+		return this.batiment_actuel;
+	}
 	
 	public void deplacer(Batiment nouveauBatiment) {
         if (this.seRepose) {
@@ -69,12 +77,25 @@ public abstract class Personnage {
         }
     }
 
+	protected abstract boolean seReposer(Batiment l);
+
+
 	public void etatRepos() {
-		
+		if (!this.seRepose) {
+			if (seReposer(this.batiment_actuel)) {
+				this.seRepose = true;
+				System.out.println(nom + " se met au repos, bonne nuit.");
+			}
+		}else{
+			 System.out.println(nom + " se repose deja.");
+		}
 	} 
+
+	protected abstract int choisirActivitee(Batiment l, String n);
 	
 	public void activitee() {
-		
+		int plus = choisirActivitee(batiment_actuel, nom);
+		this.magie_noel = this.magie_noel + plus; 
 	} 
 	
 	public void manger(Nourriture plat) {
@@ -89,4 +110,5 @@ public abstract class Personnage {
 
         System.out.println(nom + " a mangé " + plat.getNom() + ". Sa faim est maintenant de " + this.faim);
     }
+
 }
