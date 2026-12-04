@@ -1,6 +1,11 @@
 package main.java.VillageNoel.Personage;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
 import main.java.VillageNoel.Batimens.Batiment;
+import main.java.VillageNoel.Enum.Farces;
 import main.java.VillageNoel.Enum.Sexe;
 import main.java.VillageNoel.Interface.Divertir;
 import main.java.VillageNoel.Interface.Travailleur;
@@ -46,4 +51,34 @@ public class Lutins extends Humanoide implements Travailleur,Divertir {
 		return 0;
 	}
 
+	public void faireFarces(){
+		double proba = 0.15;
+		Batiment bat = getBatiment();
+		if (bat.getClass().getSimpleName() != "Ateliers" && Math.random()<proba) {
+			Farces[] valeurs = Farces.values();
+			Farces type_farces = valeurs[(int) (Math.random() * valeurs.length)];
+			List<Personnage> perso =  bat.getPersonnagesPresents();
+			switch (type_farces) {
+    			case SURPRENDRE:
+        			System.out.println("le lutin surprend quelqu'un");
+        			break; // Important pour sortir du switch
+   				case CACHER:
+        			System.out.println("le lutin cache les chausure de quelqu'un");
+        			break;
+				case MOUILLER:
+        			System.out.println("le lutin fait tomber de l'eau sur quelqu'un");
+        			break;
+				case BATAILLE:
+        			System.out.println("le lutin jete un boule de neige sur quelqu'un");
+        			break;
+			}
+			for (Personnage p : perso) {
+            	if (p.estHumanoide()) {
+					p.voieFarce(1);
+				}else{
+					p.voieFarce(-1);
+				}
+            }
+        }
+	}
 }

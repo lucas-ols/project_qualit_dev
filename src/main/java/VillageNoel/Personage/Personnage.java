@@ -51,6 +51,14 @@ public abstract class Personnage {
 		return this.magie_noel;
 	}
 
+	public void voieFarce(int n) {
+		this.magie_noel = this.magie_noel + n;
+	}
+
+	public void voieDevore(int n) {
+		this.magie_noel = this.magie_noel - n;
+	}
+
 	public Batiment getBatiment() {
 		return this.batiment_actuel;
 	}
