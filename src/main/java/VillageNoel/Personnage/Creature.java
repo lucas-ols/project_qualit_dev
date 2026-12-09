@@ -1,4 +1,4 @@
-package main.java.VillageNoel.Personage;
+package main.java.VillageNoel.Personnage;
 
 import main.java.VillageNoel.Bâtiments.Batiment;
 import main.java.VillageNoel.Enum.Sexe;
@@ -30,5 +30,4 @@ public abstract class Creature extends Personnage{
 		throw new UnsupportedOperationException("Le personnage ne possède pas de méthode : 'choisirActivitee'");
 	}
 
-	protected abstract void devorer();
 }

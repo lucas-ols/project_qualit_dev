@@ -1,6 +1,6 @@
 package main.java.VillageNoel.Enum;
 
-public enum Propreter {
+public enum Proprete {
 
     BON("bon"),
     CORRECT("correct"),

@@ -3,15 +3,15 @@ package main.java.VillageNoel.Bâtiments;
 import java.util.ArrayList;
 import java.util.List;
 
-import main.java.VillageNoel.Enum.Propreter;
+import main.java.VillageNoel.Enum.Proprete;
 import main.java.VillageNoel.Interface.MagieNoel;
-import main.java.VillageNoel.Personage.Personnage;
+import main.java.VillageNoel.Personnage.Personnage;
 
 public abstract class Batiment implements MagieNoel{
     
     private double superficie;
     private int capacite_accueil;
-    private Propreter degre_proprete;
+    private Proprete degre_proprete;
     private Boolean interieur;
     private List<Personnage> personnages_presents;
 
@@ -82,11 +82,13 @@ public abstract class Batiment implements MagieNoel{
         }
     }
 
-    public void ajouterPersonnage(Personnage p) {
+    public boolean ajouterPersonnage(Personnage p) {
         if (peutAccueillir(p)) {
         	personnages_presents.add(p);
             System.out.println(p.getNom() + " est entré dans le bâtiment.");
+            return true;
         }
+        return false;
     }
 
     
@@ -103,7 +105,7 @@ public abstract class Batiment implements MagieNoel{
 
     public abstract double getProba();
 
-    public void changerPropreter(){
+    public void changerProprete(){
         double proba = this.getProba();
         if(Math.random()<proba){
             switch (degre_proprete) {

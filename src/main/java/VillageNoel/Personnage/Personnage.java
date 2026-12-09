@@ -1,4 +1,4 @@
-package main.java.VillageNoel.Personage;
+package main.java.VillageNoel.Personnage;
 
 import main.java.VillageNoel.Bâtiments.Batiment;
 import main.java.VillageNoel.Enum.Nourriture;
@@ -12,6 +12,7 @@ public abstract class Personnage {
 	private int faim = 0; 
 	private Boolean seRepose = false; 
 	private int magie_noel;
+	private boolean bruyant = false;
 	private Batiment batiment_actuel;
 	
 	public Personnage(String nom ,Sexe sexe ,int age ,int magie_noel,Batiment lieu_initial) {
@@ -19,10 +20,11 @@ public abstract class Personnage {
 		this.sexe = sexe;
 		this.age = age;
 		this.magie_noel = magie_noel;
-		
+		this.bruyant = false;
+
 		this.batiment_actuel = lieu_initial;
-        if (lieu_initial != null) {
-        	lieu_initial.ajouterPersonnage(this);
+        if (lieu_initial != null && lieu_initial.ajouterPersonnage(this)) {
+    	this.batiment_actuel = lieu_initial;
         }
 	}
 	
@@ -33,7 +35,18 @@ public abstract class Personnage {
     // Emettre un son
     public void emettreSon() {
         System.out.println(this.nom + " : " + this.getSon());
+		this.bruyant = true;
     }
+	public void arreterSon() {
+		this.bruyant = false;
+	}
+
+	public boolean estBruyant() {
+		return this.bruyant;
+	}
+	public boolean getSeRepose() {
+		return this.seRepose;
+	}
 
 	public String getNom() {
 		return this.nom;
@@ -56,11 +69,15 @@ public abstract class Personnage {
 	}
 
 	public void voieDevore(int n) {
-		this.magie_noel = this.magie_noel - n;
+		this.magie_noel = Math.max(0, this.magie_noel - n);
 	}
 
 	public Batiment getBatiment() {
 		return this.batiment_actuel;
+	}
+
+	public void quitterBatiment() {
+		this.batiment_actuel = null;
 	}
 	
 	public void deplacer(Batiment nouveauBatiment) {
@@ -69,20 +86,15 @@ public abstract class Personnage {
             return;
         }
 
-        if (nouveauBatiment.peutAccueillir(this)) {
-            
-            if (this.batiment_actuel != null) {
-                this.batiment_actuel.retirerPersonnage(this);
-            }
-
-            this.batiment_actuel = nouveauBatiment;
-
-            nouveauBatiment.ajouterPersonnage(this);
-
-            System.out.println(nom + " s'est déplacé avec succès.");
-        } else {
-            System.out.println(nom + " s'est vu refuser l'accès au bâtiment.");
-        }
+        if (nouveauBatiment.ajouterPersonnage(this)) {
+    		if (this.batiment_actuel != null) {
+        		this.batiment_actuel.retirerPersonnage(this);
+    		}
+    		this.batiment_actuel = nouveauBatiment;
+    		System.out.println(nom + " s'est déplacé avec succès.");
+		} else {
+    		System.out.println(nom + " s'est vu refuser l'accès au bâtiment.");
+		}
     }
 
 	protected abstract boolean seReposer(Batiment l);

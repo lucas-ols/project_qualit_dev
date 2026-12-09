@@ -1,12 +1,6 @@
-package main.java.VillageNoel.Personage;
-
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.List;
+package main.java.VillageNoel.Personnage;
 
 import main.java.VillageNoel.Bâtiments.Batiment;
-import main.java.VillageNoel.Enum.Propreter;
 import main.java.VillageNoel.Enum.Sexe;
 import main.java.VillageNoel.Interface.Comporter;
 
@@ -25,10 +19,7 @@ public class BonshommesDeNeige extends Creature implements Comporter{
 
 	@Override
 	protected boolean seReposer(Batiment l) {
-		if (l.getClass().getSimpleName() == "Enclos") {
-			return true;
-		}
-		return false;
+		return "Enclos".equals(l.getClass().getSimpleName());
 	}
 
 	@Override
@@ -45,25 +36,6 @@ public class BonshommesDeNeige extends Creature implements Comporter{
 		return 0;
 	}
 
-	public void devorer(){
-		double proba = 0.05;
-		Batiment bat = getBatiment();
-        if(Math.random()<proba){
-			List<Personnage> perso =  bat.getPersonnagesPresents();
-			List<Personnage> humain = new ArrayList<>();
-			for (Personnage p : perso) {
-                if (p.estHumanoide()) {
-					humain.add(p);
-				}
-            }
-        	Collections.shuffle(humain);
-			Personnage persoChoisi = humain.get(0);
-			bat.retirerPersonnage(persoChoisi);
-			for (Personnage p : bat.getPersonnagesPresents()) {
-                p.voieDevore(2);
-            }
-        }
-	}
 
 	public void verifInterieur(){
 		Batiment bat = getBatiment();

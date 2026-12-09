@@ -1,4 +1,4 @@
-package main.java.VillageNoel.Personage;
+package main.java.VillageNoel.Personnage;
 
 import main.java.VillageNoel.Bâtiments.Batiment;
 import main.java.VillageNoel.Enum.Sexe;
@@ -22,15 +22,12 @@ public class FeesDeNoel extends Humanoide implements Travailleur {
 
 	@Override
 	protected boolean seReposer(Batiment l) {
-		if (l.getClass().getSimpleName() == "Chalet") {
-			return true;
-		}
-		return false;
+		return "Chalet".equals(l.getClass().getSimpleName());
 	}
 
 	@Override
 	protected int choisirActivitee(Batiment l, String n) {
-		if (l.getClass().getSimpleName() == "Ateliers") {
+		if ("Ateliers".equals(l.getClass().getSimpleName())) {
 			System.out.println(n + "commence a travailler");
 			return travailler();
 		}

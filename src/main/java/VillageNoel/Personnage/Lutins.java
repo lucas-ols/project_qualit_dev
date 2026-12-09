@@ -1,7 +1,5 @@
-package main.java.VillageNoel.Personage;
+package main.java.VillageNoel.Personnage;
 
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 import main.java.VillageNoel.Bâtiments.Batiment;
@@ -33,18 +31,15 @@ public class Lutins extends Humanoide implements Travailleur,Divertir {
 
 	@Override
 	protected boolean seReposer(Batiment l) {
-		if (l.getClass().getSimpleName() == "Chalet") {
-			return true;
-		}
-		return false;
+		return "Chalet".equals(l.getClass().getSimpleName());
 	}
 
 	@Override
 	protected int choisirActivitee(Batiment l, String n) {
-		if (l.getClass().getSimpleName() == "Ateliers") {
+		if ("Ateliers".equals(l.getClass().getSimpleName())) {
 			System.out.println(n + "commence a travailler");
 			return travailler();
-		}else if (l.getClass().getSimpleName() == "BoutiqueDeJouets" || l.getClass().getSimpleName() == "AireDeJeux") {
+		}else if ("BoutiqueDeJouets".equals(l.getClass().getSimpleName()) || "AireDeJeux".equals(l.getClass().getSimpleName())) {
 			System.out.println(n + "se divertit comme un bon lutin");
 			return divertir();
 		}
@@ -54,23 +49,15 @@ public class Lutins extends Humanoide implements Travailleur,Divertir {
 	public void faireFarces(){
 		double proba = 0.15;
 		Batiment bat = getBatiment();
-		if (bat.getClass().getSimpleName() != "Ateliers" && Math.random()<proba) {
+		if (!"Ateliers".equals(bat.getClass().getSimpleName()) && Math.random()<proba) {
 			Farces[] valeurs = Farces.values();
 			Farces type_farces = valeurs[(int) (Math.random() * valeurs.length)];
 			List<Personnage> perso =  bat.getPersonnagesPresents();
 			switch (type_farces) {
-    			case SURPRENDRE:
-        			System.out.println("le lutin surprend quelqu'un");
-        			break; // Important pour sortir du switch
-   				case CACHER:
-        			System.out.println("le lutin cache les chausure de quelqu'un");
-        			break;
-				case MOUILLER:
-        			System.out.println("le lutin fait tomber de l'eau sur quelqu'un");
-        			break;
-				case BATAILLE:
-        			System.out.println("le lutin jete un boule de neige sur quelqu'un");
-        			break;
+    			case SURPRENDRE -> System.out.println("le lutin surprend quelqu'un");
+   				case CACHER -> System.out.println("le lutin cache les chausure de quelqu'un");
+				case MOUILLER -> System.out.println("le lutin fait tomber de l'eau sur quelqu'un");
+				case BATAILLE -> System.out.println("le lutin jete un boule de neige sur quelqu'un");
 			}
 			for (Personnage p : perso) {
             	if (p.estHumanoide()) {

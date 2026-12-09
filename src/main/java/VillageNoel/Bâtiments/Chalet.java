@@ -1,7 +1,7 @@
 package main.java.VillageNoel.Bâtiments;
 
 import main.java.VillageNoel.Enum.Sexe;
-import main.java.VillageNoel.Personage.Personnage;
+import main.java.VillageNoel.Personnage.Personnage;
 
 public class Chalet extends Batiment{
 
