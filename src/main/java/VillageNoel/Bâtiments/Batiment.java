@@ -1,4 +1,4 @@
-package main.java.VillageNoel.Batimens;
+package main.java.VillageNoel.Bâtiments;
 
 import java.util.ArrayList;
 import java.util.List;

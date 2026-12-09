@@ -1,6 +1,6 @@
 package main.java.VillageNoel.Personage;
 
-import main.java.VillageNoel.Batimens.Batiment;
+import main.java.VillageNoel.Bâtiments.Batiment;
 import main.java.VillageNoel.Enum.Sexe;
 
 public abstract class Creature extends Personnage{

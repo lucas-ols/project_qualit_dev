@@ -1,6 +1,6 @@
 package main.java.VillageNoel.Personage;
 
-import main.java.VillageNoel.Batimens.Batiment;
+import main.java.VillageNoel.Bâtiments.Batiment;
 import main.java.VillageNoel.Enum.Sexe;
 import main.java.VillageNoel.Interface.Divertir;
 
@@ -31,7 +31,7 @@ public class EnfantsVisiteurs extends Humanoide implements Divertir {
 
 	@Override
 	protected int choisirActivitee(Batiment l, String n) {
-		System.out.println(n + "se divertie comme un bon enfant");
+		System.out.println(n + "se divertit comme un bon enfant");
 		return divertir();
 	}
 }

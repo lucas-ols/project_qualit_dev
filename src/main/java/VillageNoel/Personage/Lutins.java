@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-import main.java.VillageNoel.Batimens.Batiment;
+import main.java.VillageNoel.Bâtiments.Batiment;
 import main.java.VillageNoel.Enum.Farces;
 import main.java.VillageNoel.Enum.Sexe;
 import main.java.VillageNoel.Interface.Divertir;
@@ -45,7 +45,7 @@ public class Lutins extends Humanoide implements Travailleur,Divertir {
 			System.out.println(n + "commence a travailler");
 			return travailler();
 		}else if (l.getClass().getSimpleName() == "BoutiqueDeJouets" || l.getClass().getSimpleName() == "AireDeJeux") {
-			System.out.println(n + "se divertie comme un bon lutin");
+			System.out.println(n + "se divertit comme un bon lutin");
 			return divertir();
 		}
 		return 0;

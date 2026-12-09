@@ -1,4 +1,4 @@
-package main.java.VillageNoel.Batimens;
+package main.java.VillageNoel.Bâtiments;
 
 import java.util.HashMap;
 import java.util.Map;

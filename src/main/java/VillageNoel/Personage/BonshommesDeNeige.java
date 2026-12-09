@@ -5,7 +5,7 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 
-import main.java.VillageNoel.Batimens.Batiment;
+import main.java.VillageNoel.Bâtiments.Batiment;
 import main.java.VillageNoel.Enum.Propreter;
 import main.java.VillageNoel.Enum.Sexe;
 import main.java.VillageNoel.Interface.Comporter;
@@ -39,7 +39,7 @@ public class BonshommesDeNeige extends Creature implements Comporter{
 	@Override
 	protected int choisirActivitee(Batiment l, String n) {
 		if (l.getClass().getSimpleName() == "AireDejeux" || l.getClass().getSimpleName() == "EcoleDeMagie") {
-			System.out.println(n + "se comporte comme un bonne creature fantastique");
+			System.out.println(n + "se comporte comme une bonne créature fantastique");
 			return seComporter();
 		}
 		return 0;

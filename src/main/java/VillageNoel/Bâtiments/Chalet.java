@@ -1,4 +1,4 @@
-package main.java.VillageNoel.Batimens;
+package main.java.VillageNoel.Bâtiments;
 
 import main.java.VillageNoel.Enum.Sexe;
 import main.java.VillageNoel.Personage.Personnage;
