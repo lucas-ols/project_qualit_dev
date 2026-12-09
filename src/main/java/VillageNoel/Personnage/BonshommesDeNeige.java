@@ -1,12 +1,10 @@
-package main.java.VillageNoel.Personage;
+package main.java.VillageNoel.Personnage;
 
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 
 import main.java.VillageNoel.Bâtiments.Batiment;
-import main.java.VillageNoel.Enum.Propreter;
 import main.java.VillageNoel.Enum.Sexe;
 import main.java.VillageNoel.Interface.Comporter;
 

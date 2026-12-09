@@ -1,4 +1,4 @@
-package main.java.VillageNoel.Personage;
+package main.java.VillageNoel.Personnage;
 
 import java.util.ArrayList;
 import java.util.Collections;

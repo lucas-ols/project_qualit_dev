@@ -1,4 +1,4 @@
-package main.java.VillageNoel.Personage;
+package main.java.VillageNoel.Personnage;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -59,18 +59,10 @@ public class Lutins extends Humanoide implements Travailleur,Divertir {
 			Farces type_farces = valeurs[(int) (Math.random() * valeurs.length)];
 			List<Personnage> perso =  bat.getPersonnagesPresents();
 			switch (type_farces) {
-    			case SURPRENDRE:
-        			System.out.println("le lutin surprend quelqu'un");
-        			break; // Important pour sortir du switch
-   				case CACHER:
-        			System.out.println("le lutin cache les chausure de quelqu'un");
-        			break;
-				case MOUILLER:
-        			System.out.println("le lutin fait tomber de l'eau sur quelqu'un");
-        			break;
-				case BATAILLE:
-        			System.out.println("le lutin jete un boule de neige sur quelqu'un");
-        			break;
+    			case SURPRENDRE -> System.out.println("le lutin surprend quelqu'un");
+   				case CACHER -> System.out.println("le lutin cache les chausure de quelqu'un");
+				case MOUILLER -> System.out.println("le lutin fait tomber de l'eau sur quelqu'un");
+				case BATAILLE -> System.out.println("le lutin jete un boule de neige sur quelqu'un");
 			}
 			for (Personnage p : perso) {
             	if (p.estHumanoide()) {
