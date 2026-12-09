@@ -40,24 +40,4 @@ public class Rennes extends Creature implements Comporter{
 		}
 		return 0;
 	}
-
-	public void devorer(){
-		double proba = 0.05;
-		Batiment bat = getBatiment();
-        if(Math.random()<proba){
-			List<Personnage> perso =  bat.getPersonnagesPresents();
-			List<Personnage> humain = new ArrayList<>();
-			for (Personnage p : perso) {
-                if (p.estHumanoide()) {
-					humain.add(p);
-				}
-            }
-        	Collections.shuffle(humain);
-			Personnage persoChoisi = humain.get(0);
-			bat.retirerPersonnage(persoChoisi);
-			for (Personnage p : bat.getPersonnagesPresents()) {
-                p.voieDevore(2);
-            }
-        }
-	}
 }

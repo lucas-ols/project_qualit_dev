@@ -30,5 +30,4 @@ public abstract class Creature extends Personnage{
 		throw new UnsupportedOperationException("Le personnage ne possède pas de méthode : 'choisirActivitee'");
 	}
 
-	protected abstract void devorer();
 }
