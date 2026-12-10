@@ -1,288 +1,288 @@
-@startuml VillagePereNoel
+@startuml SantaVillage
 title Simulation de village du Père Noël - Diagramme de classes
 skinparam classAttributeIconSize 0
 skinparam linetype ortho
 
 ' ===================== ENUMERATION ET CLASSE NOURRITURE =====================
-enum Sexe {
-  MASCULIN
-  FEMININ
+enum Gender {
+  MALE
+  FEMALE
 }
 
-enum Proprete {
-  MAUVAIS
-  CORRECT
-  BON
+enum Cleanliness {
+  BAD
+  AVERAGE
+  GOOD
 }
 
-class Nourriture {
-  -nom : String
-  -valeurNutritive : int
+class Food {
+  -name : String
+  -nutritional_value : int
   --
-  +getNom() : String
-  +getValeurNutritive() : int
+  +getName() : String
+  +getNutritionalValue() : int
 }
 
-enum Farce {
-  LAIT_MAGIQUE
-  SOUPE_AU_BAS
-  PAPIER_TOILETTE_ROULE
-  YEUX_REMUANTS
-  TYROLIENNE
+enum Pranks {
+  MAGIC_MILK
+  SOCK_SOUP
+  ROLLED_TOILET_PAPER
+  WIGGLING_EYES
+  ZIPLINE
 }
 
-enum TypeCreature {
-  RENNE
+enum CreatureType {
+  REINDEER
   LYCANTHROPE
-  BONHOMME_DE_NEIGE
-  ESPRIT_DU_NORD
+  SNOWMAN
+  NORTHERN_SPIRIT
 }
 
 ' ===================== INTERFACES =====================
-interface Divertir {
-  +divertir() : int
+interface Entertainer {
+  +entertain() : int
 }
 
-interface Travailleur {
-  +travailler() : int
+interface Worker {
+  +work() : int
 }
 
-interface EtreFantastique {
-  +seComporterEnFantastique() : void
+interface Behavior {
+  +behave() : void
 }
 
 ' ===================== PERSONNAGES =====================
-abstract class Personnage {
-  -nom : String
-  -sexe : Sexe
+abstract class Character {
+  -name : String
+  -gender : Gender
   -age : int
-  -faim : int = 0
+  -hunger : int = 0
   -fatigue : int = 0
-  -seRepose : Boolean = false
-  -magie_noel : int
-  -batiment_actuel : Batiment
+  -is_resting : Boolean = false
+  -christmas_magic : int
+  -current_building : Building
   --
-  +Personnage(nom : String, sexe : Sexe, age : int, magie_noel : int, lieu_initial : Batiment)
-  # {abstract} getSon() : String
-  +{abstract} estHumanoide() : boolean
-  +emettreSon() : void
-  +getNom() : String
-  +getSexe() : Sexe
+  +Character(name : String, gender : Gender, age : int, christmas_magic : int, initial_building : Building)
+  # {abstract} getSound() : String
+  +{abstract} isHumanoid() : boolean
+  +emitSound() : void
+  +getName() : String
+  +getGender() : Gender
   +getAge() : int
-  +getMagieNoel() : int
-  +getBatiment() : Batiment
-  +deplacer(nouveauBatiment : Batiment) : void
-  +etatRepos() : void
-  +activitee() : int
-  +manger(plat : Nourriture) : void
-  +affamer(faim : int) : void
-  +fatiguer(fatigue : int) : void
-  +voieFarce(n : int) : void
-  +voieDevore(n : int) : void
+  +getChristmasMagic() : int
+  +getBuilding() : Building
+  +move(new_building : Building) : void
+  +rest() : void
+  +performActivity() : int
+  +eat(food : Food) : void
+  +increaseHunger(hunger : int) : void
+  +increaseFatigue(fatigue : int) : void
+  +reactToPrank(value : int) : void
+  +reactToDevouring(value : int) : void
 }
 
-class Humanoide extends Personnage {
-  #getSon() : String
-  +estHumanoide() : boolean
+class Humanoid extends Character {
+  #getSound() : String
+  +isHumanoid() : boolean
 }
 
-class Creature extends Personnage {
-  #getSon() : String
-  +estHumanoide() : boolean
+class Creature extends Character {
+  #getSound() : String
+  +isHumanoid() : boolean
 }
 
-class Lutins extends Humanoide implements Divertir, Travailleur {
-  +divertir() : int
-  +travailler() : int
-  +faireFarces() : void
-  #getSon() : String
+class Elves extends Humanoid implements Entertainer, Worker {
+  +entertain() : int
+  +work() : int
+  +playPranks() : void
+  #getSound() : String
 }
 
-class LutinFarceur extends Lutins {
-  -dureeTransformation : int
-  +faireFarce() : Farce
-  +redevenirLutin() : Lutins
+class PranksterElf extends Elves {
+  -transformation_duration : int
+  +playPrank() : Pranks
+  +becomeElf() : Elves
 }
 
-class ElfesPostiers extends Humanoide implements Travailleur {
-  +travailler() : int
-  #getSon() : String
+class MailElves extends Humanoid implements Worker {
+  +work() : int
+  #getSound() : String
 }
 
-class FeesDeNoel extends Humanoide implements Travailleur {
-  +travailler() : int
-  #getSon() : String
+class ChristmasFairies extends Humanoid implements Worker {
+  +work() : int
+  #getSound() : String
 }
 
-class EnfantsVisiteurs extends Humanoide implements Divertir {
-  +divertir() : int  {magie compte double}
-  #getSon() : String
+class VisitingChildren extends Humanoid implements Entertainer {
+  +entertain() : int  {magie compte double}
+  #getSound() : String
 }
 
-class Rennes extends Creature {
-  #getSon() : String
+class Reindeer extends Creature {
+  #getSound() : String
 }
 
-class Lycanthropes extends Creature {
-  #getSon() : String
+class Werewolves extends Creature {
+  #getSound() : String
 }
 
-class BonshommesDeNeige extends Creature {
-  -pv : int
-  #getSon() : String
-  +verifInterieur() : void
-  +estFondu() : boolean
-  +fondre(bat : Batiment) : void
-  +devorer() : void
+class Snowmen extends Creature {
+  -health_points : int
+  #getSound() : String
+  +checkIndoorStatus() : void
+  +isMelted() : boolean
+  +melt(building : Building) : void
+  +devour() : void
 }
 
-class EspritsDuNord extends Creature {
-  #getSon() : String
+class NorthernSpirits extends Creature {
+  #getSound() : String
 }
 
 ' ===================== BATIMENTS =====================
-abstract class Batiment {
-  #superficie : double
-  #capacite_accueil : int
-  #degre_proprete : Proprete
-  #personnages_presents : List<Personnage>
+abstract class Building {
+  #area : double
+  #max_occupancy : int
+  #cleanliness : Cleanliness
+  #present_characters : List<Character>
   --
-  +afficherInfos() : void
-  +peutAccueillir(p : Personnage) : boolean
-  +accepter(p : Personnage) : boolean
-  +ajouterPersonnage(p : Personnage) : void
-  +retirerPersonnage(p : Personnage) : void
-  +entretien() : void
-  +getDegreProprete() : Proprete
-  +getTotalMagieNoel() : int
-  +getPersonnagesPresents() : List<Personnage>
-  +changerPropreter() : void
+  +displayInfo() : void
+  +canAccommodate(character : Character) : boolean
+  +accepts(character : Character) : boolean
+  +addCharacter(character : Character) : void
+  +removeCharacter(character : Character) : void
+  +maintain() : void
+  +getCleanliness() : Cleanliness
+  +getTotalChristmasMagic() : int
+  +getPresentCharacters() : List<Character>
+  +changeCleanliness() : void
 }
 
-abstract class BatimentSansAccueil extends Batiment {
-  +accepte(p : Personnage) : boolean
+abstract class BuildingWithoutReception extends Building {
+  +accepts(character : Character) : boolean
 }
 
-abstract class BatimentOuvert extends Batiment
+abstract class OpenBuilding extends Building
 
-class MaisonPereNoel extends BatimentSansAccueil {
-  -{static} instance : MaisonPereNoel
-  +{static} getInstance() : MaisonPereNoel
+class SantaHouse extends BuildingWithoutReception {
+  -{static} instance : SantaHouse
+  +{static} getInstance() : SantaHouse
 }
 
-class TourHorloge extends BatimentSansAccueil {
-  -{static} instance : TourHorloge
-  -nombre_tour : int
-  +{static} getInstance() : TourHorloge
-  +totMagieNoel(batiments : List<Batiment>) : int
-  +getHeure() : void
-  +augmentTour() : void
+class ClockTower extends BuildingWithoutReception {
+  -{static} instance : ClockTower
+  -turn_count : int
+  +{static} getInstance() : ClockTower
+  +calculateTotalChristmasMagic(buildings : List<Building>) : int
+  +displayHour() : void
+  +advanceHour() : void
 }
 
-class Chalet extends Batiment {
-  +accepte(p : Personnage) : boolean
+class Cabin extends Building {
+  +accepts(character : Character) : boolean
 }
 
-class Enclos extends Batiment {
-  -ouvert : boolean
-  +accepte(p : Personnage) : boolean
-  +getInterieur() : boolean
+class Enclosure extends Building {
+  -is_open : boolean
+  +accepts(character : Character) : boolean
+  +isIndoors() : boolean
 }
 
-class Confiserie extends Batiment {
-  -reserve : Reserve
-  +accepte(p : Personnage) : boolean
-  +reapprovisionner() : void
+class Confectionery extends Building {
+  -food_storage : FoodStorage
+  +accepts(character : Character) : boolean
+  +restock() : void
 }
 
-class Atelier extends Batiment {
-  +accepte(p : Personnage) : boolean
+class Workshop extends Building {
+  +accepts(character : Character) : boolean
 }
 
-class BureauDePoste extends Batiment {
-  +accepte(p : Personnage) : boolean
+class PostOffice extends Building {
+  +accepts(character : Character) : boolean
 }
 
-class EcoleDeMagie extends Batiment {
-  +accepte(p : Personnage) : boolean
+class MagicSchool extends Building {
+  +accepts(character : Character) : boolean
 }
 
-class BoutiqueDeJouets extends Batiment {
-  +accepte(p : Personnage) : boolean
+class ToyShop extends Building {
+  +accepts(character : Character) : boolean
 }
 
-class AireDeJeux extends Batiment {
-  +accepte(p : Personnage) : boolean
+class Playground extends Building {
+  +accepts(character : Character) : boolean
 }
 
-class Reserve extends BatimentSansAccueil {
-  -stock : Map<Nourriture, Integer>
-  +ajouterNourriture(n : Nourriture, q : int) : void
-  +retirerNourriture(n : Nourriture, q : int) : boolean
-  +enStock(n : Nourriture) : boolean
-  +diminuer(n : Nourriture) : void
-  +reapprovisionner() : void
+class FoodStorage extends BuildingWithoutReception {
+  -stock : Map<Food, Integer>
+  +addFood(value : Food, quantity : int) : void
+  +removeFood(value : Food, quantity : int) : boolean
+  +isInStock(value : Food) : boolean
+  +decreaseStock(value : Food) : void
+  +restock() : void
 }
 
 ' ===================== PERE NOEL & VILLAGE =====================
-class PereNoel {
-  -{static} instance : PereNoel
-  -actionsRestantes : int
-  -actionsMax : int = 3
+class SantaClaus {
+  -{static} instance : SantaClaus
+  -remaining_actions : int
+  -max_actions : int = 3
   --
-  +{static} getInstance() : PereNoel
+  +{static} getInstance() : SantaClaus
   +resetActions() : void
-  +getActionsRestantes() : int
-  +aDesActions() : boolean
-  +utiliserAction() : void
-  +examiner(b : Batiment) : void
-  +demanderEntretien(b : Batiment) : void
-  +transferer(p : Personnage, src : Batiment, dest : Batiment) : boolean
-  +passerTour() : void
-  +afficherMenu(batiments : List<Batiment>) : void
-  +jouerTour(batiments : List<Batiment>, scanner : Scanner) : void
+  +getRemainingActions() : int
+  +hasActions() : boolean
+  +useAction() : void
+  +inspect(building : Building) : void
+  +requestMaintenance(building : Building) : void
+  +transferCharacter(character : Character, source_building : Building, destination_building : Building) : boolean
+  +endTurn() : void
+  +displayMenu(buildings : List<Building>) : void
+  +playTurn(buildings : List<Building>, scanner : Scanner) : void
 }
 
-class VillagePereNoel {
-  -superficieMax : double
-  -capaciteAccueilMax : int
-  -batiments : List<Batiment>
-  -pereNoel : PereNoel
-  -seuilVictoire : int
-  -seuilDefaite : int
+class SantaVillage {
+  -max_area : double
+  -max_occupancy : int
+  -buildings : List<Building>
+  -santa_claus : SantaClaus
+  -victory_threshold : int
+  -defeat_threshold : int
   --
-  +afficherNombrePersonnages() : void
-  +afficherPersonnagesTousBatiments() : void
+  +displayCharacterCount() : void
+  +displayCharactersInAllBuildings() : void
   +{static} main(args : String[]) : void
-  -affamerAleatoirement(personnages : List<Personnage>) : void
-  -fatiguerAleatoirement(personnages : List<Personnage>) : void
-  -faireMangerPersonnages(batiments : List<Batiment>) : void
-  -seDeplacerAleatoirement(personnages : List<Personnage>, batiments : List<Batiment>) : void
-  -salirAleatoirement(batiments : List<Batiment>) : void
-  -appliquerEffetsAutomatiques(personnages : List<Personnage>) : void
-  -verifierFonteBonhommesDeNeige(batiments : List<Batiment>) : void
-  -lancerFarces(batiments : List<Batiment>) : void
-  -augmenterStocksAleatoire(batiments : List<Batiment>) : void
-  -emettreSonAleatoirement(personnages : List<Personnage>) : void
-  -genererRencontreFunebre(batiments : List<Batiment>) : void
-  -verifierVictoireDefaite() : void
+  -increaseHungerRandomly(characters : List<Character>) : void
+  -increaseFatigueRandomly(characters : List<Character>) : void
+  -feedCharacters(buildings : List<Building>) : void
+  -moveRandomly(characters : List<Character>, buildings : List<Building>) : void
+  -dirtyBuildingsRandomly(buildings : List<Building>) : void
+  -applyAutomaticEffects(characters : List<Character>) : void
+  -checkSnowmanMelting(buildings : List<Building>) : void
+  -launchPranks(buildings : List<Building>) : void
+  -restockRandomly(buildings : List<Building>) : void
+  -emitSoundsRandomly(characters : List<Character>) : void
+  -generateFatalEncounter(buildings : List<Building>) : void
+  -checkWinOrLoss() : void
 }
 
 ' ===================== RELATIONS =====================
-Batiment "0..1" -- "0..*" Personnage : personnages présents / bâtiment actuel
-Personnage ..> Nourriture : mange
-Personnage --> Sexe : sexe
-Personnage --> Proprete : propreté du bâtiment
-Lutins ..> Farce : fait >
-Reserve ..> Nourriture : stocke
-Confiserie "1" *-- "1" Reserve : se fournit >
-Enclos ..> TypeCreature
+Building "0..1" -- "0..*" Character : personnages présents / bâtiment actuel
+Character ..> Food : mange
+Character --> Gender : sexe
+Character --> Cleanliness : propreté du bâtiment
+Elves ..> Pranks : fait >
+FoodStorage ..> Food : stocke
+Confectionery "1" *-- "1" FoodStorage : se fournit >
+Enclosure ..> CreatureType
 
-VillagePereNoel "1" *-- "1" PereNoel
-VillagePereNoel "1" *-- "1..*" Batiment : bâtiments actuels
-PereNoel ..> Batiment : examine / entretient
-PereNoel ..> Personnage : transfère
-TourHorloge ..> Batiment : comptabilise la magie
-PereNoel ..> Scanner : utilise pour l'entrée utilisateur
+SantaVillage "1" *-- "1" SantaClaus
+SantaVillage "1" *-- "1..*" Building : bâtiments actuels
+SantaClaus ..> Building : examine / entretient
+SantaClaus ..> Character : transfère
+ClockTower ..> Building : comptabilise la magie
+SantaClaus ..> Scanner : utilise pour l'entrée utilisateur
 
 @enduml

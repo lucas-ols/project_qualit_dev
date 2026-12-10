@@ -1,32 +1,32 @@
 package main.java.VillageNoel.Personnage;
 
-import main.java.VillageNoel.Bâtiments.Batiment;
-import main.java.VillageNoel.Enum.Sexe;
+import main.java.VillageNoel.Bâtiments.Building;
+import main.java.VillageNoel.Enum.Gender;
 
-public abstract class Creature extends Personnage{
+public abstract class Creature extends Character{
 	
-	public Creature(String nom ,Sexe sexe ,int age ,int magie_noel,Batiment lieu_initial) {
-		super(nom, sexe, age, magie_noel, lieu_initial);
+	public Creature(String name ,Gender gender ,int age ,int christmas_magic,Building initial_building) {
+		super(name, gender, age, christmas_magic, initial_building);
         
 	}
 
 	@Override
-	public boolean estHumanoide() {
+	public boolean isHumanoid() {
 		return false;
 	}
 
 	@Override
-	protected String getSon() {
+	protected String getSound() {
 		return "HAhaaaaAH";
 	}
 
 	@Override
-	protected boolean seReposer(Batiment l) {
+	protected boolean canRest(Building building) {
 		throw new UnsupportedOperationException("Le personnage ne possède pas de méthode : 'seReposer'");
 	}
 
 	@Override
-	protected int choisirActivitee(Batiment l, String n, StringBuilder sb) {
+	protected int chooseActivity(Building building, String value, StringBuilder output_buffer) {
 		throw new UnsupportedOperationException("Le personnage ne possède pas de méthode : 'choisirActivitee'");
 	}
 
