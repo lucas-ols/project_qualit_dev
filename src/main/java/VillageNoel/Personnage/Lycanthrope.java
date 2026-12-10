@@ -1,36 +1,36 @@
 package main.java.VillageNoel.Personnage;
 
-import main.java.VillageNoel.Bâtiments.Batiment;
-import main.java.VillageNoel.Enum.Colours;
-import main.java.VillageNoel.Enum.Sexe;
-import main.java.VillageNoel.Interface.Comporter;
+import main.java.VillageNoel.Bâtiments.Building;
+import main.java.VillageNoel.Enum.Colors;
+import main.java.VillageNoel.Enum.Gender;
+import main.java.VillageNoel.Interface.Behavior;
 
-public class Lycanthrope extends Creature implements Comporter{
+public class Lycanthrope extends Creature implements Behavior{
 
-	public Lycanthrope(String nom, Sexe sexe, int age, int magie_noel, Batiment lieu_initial) {
-		super(nom, sexe, age, magie_noel, lieu_initial);
+	public Lycanthrope(String name, Gender gender, int age, int christmas_magic, Building initial_building) {
+		super(name, gender, age, christmas_magic, initial_building);
 	}
 
 	@Override
-	protected String getSon() {
+	protected String getSound() {
 		return "HAhaaaaAH";
 	}
 
 	@Override
-	protected boolean seReposer(Batiment l) {
-		return "Enclos".equals(l.getClass().getSimpleName());
+	protected boolean canRest(Building building) {
+		return "Enclosure".equals(building.getClass().getSimpleName());
 	}
 
 	@Override
-	public int seComporter() {
+	public int behave() {
 		return 2;
 	}
 
 	@Override
-	protected int choisirActivitee(Batiment l, String n, StringBuilder sb) {
-		if ("AireDeJeux".equals(l.getClass().getSimpleName()) || "EcoleDeMagie".equals(l.getClass().getSimpleName())) {
-			sb.append("\n\t│   " + Colours.WHITE.getValue() + n + " se comporte en fantastique" + Colours.RESET.getValue());
-			return seComporter();
+	protected int chooseActivity(Building building, String value, StringBuilder output_buffer) {
+		if ("Playground".equals(building.getClass().getSimpleName()) || "MagicSchool".equals(building.getClass().getSimpleName())) {
+			output_buffer.append("\n\t│   " + Colors.WHITE.getValue() + value + " se comporte en fantastique" + Colors.RESET.getValue());
+			return behave();
 		}
 		return 0;
 	}

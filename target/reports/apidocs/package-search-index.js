@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html","k":"18"},{"l":"main.java.VillageNoel"},{"l":"main.java.VillageNoel.Bâtiments"},{"l":"main.java.VillageNoel.Comportement"},{"l":"main.java.VillageNoel.Enum"},{"l":"main.java.VillageNoel.Interface"},{"l":"main.java.VillageNoel.Personnage"}];updateSearchResults();

@@ -1,0 +1,46 @@
+-J-Duser.language=
+-J-Duser.country=
+@options
+--no-fonts
+-encoding
+'UTF-8'
+-protected
+--release
+21
+-sourcepath
+'C:/Users/chevr/Desktop/project_qualit_dev/src'
+-subpackages
+main.java.VillageNoel
+-author
+-bottom
+'Copyright &#169; 1980. All rights reserved.'
+-charset
+'UTF-8'
+-d
+'C:/Users/chevr/Desktop/project_qualit_dev/target/reports/apidocs'
+-docencoding
+'UTF-8'
+-doctitle
+'project-qualit-dev 1.0-SNAPSHOT API'
+-notimestamp
+-subpackages
+main.java.VillageNoel
+-use
+-version
+-windowtitle
+'project-qualit-dev 1.0-SNAPSHOT API'
+C:\Users\chevr\Desktop\project_qualit_dev\src = 1796875112369
+C:\Users\chevr\Desktop\project_qualit_dev\target\reports\apidocs\allclasses-index.html = 1796942164547
+C:\Users\chevr\Desktop\project_qualit_dev\target\reports\apidocs\allpackages-index.html = 1796942164551
+C:\Users\chevr\Desktop\project_qualit_dev\target\reports\apidocs\element-list = 1796942164167
+C:\Users\chevr\Desktop\project_qualit_dev\target\reports\apidocs\help-doc.html = 1796942164607
+C:\Users\chevr\Desktop\project_qualit_dev\target\reports\apidocs\index-all.html = 1796942164593
+C:\Users\chevr\Desktop\project_qualit_dev\target\reports\apidocs\index.html = 1796942164510
+C:\Users\chevr\Desktop\project_qualit_dev\target\reports\apidocs\member-search-index.js = 1796942164563
+C:\Users\chevr\Desktop\project_qualit_dev\target\reports\apidocs\module-search-index.js = 1796942164555
+C:\Users\chevr\Desktop\project_qualit_dev\target\reports\apidocs\overview-summary.html = 1796942164601
+C:\Users\chevr\Desktop\project_qualit_dev\target\reports\apidocs\overview-tree.html = 1796942164500
+C:\Users\chevr\Desktop\project_qualit_dev\target\reports\apidocs\package-search-index.js = 1796942164557
+C:\Users\chevr\Desktop\project_qualit_dev\target\reports\apidocs\search.html = 1796942164598
+C:\Users\chevr\Desktop\project_qualit_dev\target\reports\apidocs\tag-search-index.js = 1796942164566
+C:\Users\chevr\Desktop\project_qualit_dev\target\reports\apidocs\type-search-index.js = 1796942164560
