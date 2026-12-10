@@ -35,9 +35,10 @@ public abstract class Personnage {
     public abstract boolean estHumanoide();
 
     // Emettre un son
-    public void emettreSon() {
-        System.out.println(this.nom + " : " + this.getSon());
+    public String emettreSon() {
 		this.bruyant = true;
+        return this.nom + " : " + this.getSon();
+		
     }
 	public void arreterSon() {
 		this.bruyant = false;
@@ -110,10 +111,10 @@ public abstract class Personnage {
 		return this.batiment_actuel;
 	}
 	
-	public void deplacer(Batiment nouveauBatiment) {
+	public boolean deplacer(Batiment nouveauBatiment) {
         if (this.seRepose) {
             System.out.println(nom + " se repose actuellement et ne peut pas se déplacer.");
-            return;
+            return false;
         }
 
         if (nouveauBatiment.ajouterPersonnage(this)) {
@@ -121,10 +122,9 @@ public abstract class Personnage {
         		this.batiment_actuel.retirerPersonnage(this);
     		}
     		this.batiment_actuel = nouveauBatiment;
-    		System.out.println(nom + " s'est déplacé avec succès.");
-		} else {
-    		System.out.println(nom + " s'est vu refuser l'accès au bâtiment.");
+			return true;
 		}
+		return false;
     }
 
 	protected abstract boolean seReposer(Batiment l);
@@ -141,17 +141,17 @@ public abstract class Personnage {
 		}
 	} 
 
-	protected abstract int choisirActivitee(Batiment l, String n);
+	protected abstract int choisirActivitee(Batiment l, String n, StringBuilder sb);
 	
-	public int activitee() {
-		int plus = choisirActivitee(batiment_actuel, nom);
+	public int activitee(StringBuilder sb) {
+		int plus = choisirActivitee(batiment_actuel, nom, sb);
 		this.magie_noel = this.magie_noel + plus; 
 		return plus;
 	} 
 
-	public void manger(Nourriture plat) {
+	public void manger(Nourriture plat, StringBuilder sb) {
 		if (this.seRepose) {
-			System.out.println(nom + " se repose et ne peut pas manger pour l'instant.");
+			sb.append("\n" + nom + " se repose et ne peut pas manger pour l'instant.");
 			return;
 		}
 		if(batiment_actuel.getClass().getSimpleName().equals("Confiserie")) {
@@ -162,9 +162,9 @@ public abstract class Personnage {
 					this.faim = 0;
 				}
 				confiserie.reserve.diminuer(plat);
-				System.out.println(nom + " a mangé " + plat.getNom() + ". Sa faim est maintenant de " + this.faim);
+				sb.append("\n" + nom + " a mangé " + plat.getNom() + ". Sa faim est maintenant de " + this.faim);
 			} else {
-				System.out.println("Il n'y a plus le plat demandé (" + plat.getNom() + ") n'est plus disponible");
+				sb.append("\nIl n'y a plus le plat demandé (" + plat.getNom() + ") n'est plus disponible");
 			}
 		}
 	}

@@ -15,7 +15,7 @@ public class AireDeJeux extends Batiment{
 
 	@Override
 	public double getProba(){
-		return 0.75;
+		return 0.20 + (this.getPersonnagesPresents().size()/this.getCapaciteAccueil());
 	}
 
 
