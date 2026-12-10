@@ -110,34 +110,6 @@ public abstract class Personnage {
 		return this.batiment_actuel;
 	}
 	
-	public int getFaim() {
-		return this.faim;
-	}
-
-	public void affamer(int faim) {
-		if(this.faim < 100) {
-			if(this.faim + faim <= 100) {
-				this.faim += faim;
-			}
-			this.faim = 100;
-		}
-		
-	}
-
-	public void fatiguer(int fatigue) {
-		if(this.faim < 100) {
-			if(this.fatigue + fatigue <= 100) {
-				this.fatigue += fatigue;
-			}
-			this.faim = 100;
-		}
-		
-	}
-	
-	public Batiment getBatimentActuel() {
-		return this.batiment_actuel;
-	}
-	
 	public void deplacer(Batiment nouveauBatiment) {
         if (this.seRepose) {
             System.out.println(nom + " se repose actuellement et ne peut pas se déplacer.");
