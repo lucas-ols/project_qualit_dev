@@ -25,7 +25,7 @@ public class Reserve extends Batiment{
 		bonbons,100
 	));
 
-	public void diminu(Nourriture n){
+	public void diminuer(Nourriture n){
 		Stock.put(n, Stock.get(n) - 1);
 	}
 
@@ -52,4 +52,7 @@ public class Reserve extends Batiment{
 		return 0.00;
 	}
 
+	public void reapprovisionner() {
+		Stock.replaceAll((nourriture, quantite) -> 100);
+	}
 }

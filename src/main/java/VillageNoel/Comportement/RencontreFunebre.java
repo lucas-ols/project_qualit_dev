@@ -1,11 +1,11 @@
-package main.java.VillageNoel.Simulation;
+package main.java.VillageNoel.Comportement;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
 import main.java.VillageNoel.Bâtiments.Batiment;
-import main.java.VillageNoel.Personnage.Lycanthropes;
+import main.java.VillageNoel.Personnage.Lycanthrope;
 import main.java.VillageNoel.Personnage.Personnage;
 public class RencontreFunebre {
 
@@ -24,7 +24,7 @@ public class RencontreFunebre {
         for (Personnage p : batiment.getPersonnagesPresents()) {
             if (p.estHumanoide()) {
                 humanoides.add(p);
-            } else if (nuit || !(p instanceof Lycanthropes)) {
+            } else if (nuit || !(p instanceof Lycanthrope)) {
                 predateurs.add(p);
             }
         }

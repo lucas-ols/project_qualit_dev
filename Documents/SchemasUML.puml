@@ -15,7 +15,7 @@ enum Proprete {
   BON
 }
 
-class Nouriture {
+class Nourriture {
   -nom : String
   -valeurNutritive : int
   --
@@ -56,11 +56,12 @@ abstract class Personnage {
   -nom : String
   -sexe : Sexe
   -age : int
-  -faim : int
-  -seRepose : Boolean
+  -faim : int = 0
+  -seRepose : Boolean = false
   -magie_noel : int
   -batiment_actuel : Batiment
   --
+  +Personnage(nom : String, sexe : Sexe, age : int, magie_noel : int, lieu_initial : Batiment)
   # {abstract} getSon() : String
   +{abstract} estHumanoide() : boolean
   +emettreSon() : void
@@ -70,8 +71,8 @@ abstract class Personnage {
   +getMagieNoel() : int
   +deplacer(nouveauBatiment : Batiment) : void
   +etatRepos() : void
-  +magie() : void
-  +manger(plat : Nouriture) : void
+  +activitee() : void
+  +manger(plat : Nourriture) : void
 }
 
 class Humanoide extends Personnage {
@@ -118,7 +119,12 @@ class Lycanthropes extends Creature {
 }
 
 class BonshommesDeNeige extends Creature {
+  -pv : int
   #getSon() : String
+  +verifInterieur() : void
+  +estFondu() : boolean
+  +fondre(bat : Batiment) : void
+  +devorer() : void
 }
 
 class EspritsDuNord extends Creature
@@ -192,10 +198,10 @@ class AireDeJeux extends BatimentOuvert {
 }
 
 class Reserve extends BatimentSansAccueil {
-  -stock : Map<Nouriture, Integer>
+  -stock : Map<Nourriture, Integer>
   -capaciteMaxParNourriture : int
-  +ajouterNourriture(n : Nouriture, q : int) : void
-  +retirerNourriture(n : Nouriture, q : int) : boolean
+  +ajouterNourriture(n : Nourriture, q : int) : void
+  +retirerNourriture(n : Nourriture, q : int) : boolean
   +estEntretenable() : boolean
 }
 
@@ -228,16 +234,17 @@ class VillagePereNoel {
   -augmenterStocksAleatoire() : void
   -emettreSonsAleatoire() : void
   -genererRencontreFunebre() : void
+  -verifierFonteBonhommesDeNeige() : void
   -lancerFarces() : void
   -verifierVictoireDefaite() : void
 }
 
 ' ===================== RELATIONS =====================
 Batiment "0..1" -- "0..*" Personnage : personnages présents / bâtiment actuel
-Personnage ..> Nouriture : mange
+Personnage ..> Nourriture : mange
 Personnage --> Sexe : sexe
 LutinFarceur ..> Farce : fait >
-Reserve ..> Nouriture : stocke
+Reserve ..> Nourriture : stocke
 Confiserie ..> Reserve : se fournit >
 Enclos ..> TypeCreature
 ChaletDortoir ..> Sexe

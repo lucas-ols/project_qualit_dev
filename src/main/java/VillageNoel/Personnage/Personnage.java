@@ -1,6 +1,7 @@
 package main.java.VillageNoel.Personnage;
 
 import main.java.VillageNoel.Bâtiments.Batiment;
+import main.java.VillageNoel.Bâtiments.Confiserie;
 import main.java.VillageNoel.Enum.Nourriture;
 import main.java.VillageNoel.Enum.Sexe;
 
@@ -10,6 +11,7 @@ public abstract class Personnage {
 	private Sexe sexe ; 
 	private int age ; 
 	private int faim = 0; 
+	private int fatigue = 0;
 	private Boolean seRepose = false; 
 	private int magie_noel;
 	private boolean bruyant = false;
@@ -80,6 +82,34 @@ public abstract class Personnage {
 		this.batiment_actuel = null;
 	}
 	
+	public int getFaim() {
+		return this.faim;
+	}
+
+	public void affamer(int faim) {
+		if(this.faim < 100) {
+			if(this.faim + faim <= 100) {
+				this.faim += faim;
+			}
+			this.faim = 100;
+		}
+		
+	}
+
+	public void fatiguer(int fatigue) {
+		if(this.faim < 100) {
+			if(this.fatigue + fatigue <= 100) {
+				this.fatigue += fatigue;
+			}
+			this.faim = 100;
+		}
+		
+	}
+	
+	public Batiment getBatimentActuel() {
+		return this.batiment_actuel;
+	}
+	
 	public void deplacer(Batiment nouveauBatiment) {
         if (this.seRepose) {
             System.out.println(nom + " se repose actuellement et ne peut pas se déplacer.");
@@ -113,22 +143,29 @@ public abstract class Personnage {
 
 	protected abstract int choisirActivitee(Batiment l, String n);
 	
-	public void activitee() {
+	public int activitee() {
 		int plus = choisirActivitee(batiment_actuel, nom);
 		this.magie_noel = this.magie_noel + plus; 
+		return plus;
 	} 
-	
+
 	public void manger(Nourriture plat) {
-        if (this.seRepose) {
-            System.out.println(nom + " se repose et ne peut pas manger pour l'instant.");
-            return;
-        }
-        this.faim -= plat.getValeurNutritive();
-        if (this.faim < 0) {
-            this.faim = 0;
-        }
-
-        System.out.println(nom + " a mangé " + plat.getNom() + ". Sa faim est maintenant de " + this.faim);
-    }
-
+		if (this.seRepose) {
+			System.out.println(nom + " se repose et ne peut pas manger pour l'instant.");
+			return;
+		}
+		if(batiment_actuel.getClass().getSimpleName().equals("Confiserie")) {
+			Confiserie confiserie = (main.java.VillageNoel.Bâtiments.Confiserie) batiment_actuel;
+			if(confiserie.reserve.enStock(plat))	{
+				this.faim -= plat.getValeurNutritive();
+				if (this.faim < 0) {
+					this.faim = 0;
+				}
+				confiserie.reserve.diminuer(plat);
+				System.out.println(nom + " a mangé " + plat.getNom() + ". Sa faim est maintenant de " + this.faim);
+			} else {
+				System.out.println("Il n'y a plus le plat demandé (" + plat.getNom() + ") n'est plus disponible");
+			}
+		}
+	}
 }

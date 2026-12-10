@@ -17,5 +17,7 @@ public class AireDeJeux extends Batiment{
 	public double getProba(){
 		return 0.75;
 	}
+
+
 }
 
