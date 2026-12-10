@@ -5,6 +5,8 @@
 -encoding
 'UTF-8'
 -protected
+--release
+21
 -sourcepath
 'C:/Users/chevr/Desktop/project_qualit_dev/src'
 -subpackages
@@ -28,17 +30,17 @@ main.java.VillageNoel
 -windowtitle
 'project-qualit-dev 1.0-SNAPSHOT API'
 C:\Users\chevr\Desktop\project_qualit_dev\src = 1796875112369
-C:\Users\chevr\Desktop\project_qualit_dev\target\reports\apidocs\allclasses-index.html = 1796941566678
-C:\Users\chevr\Desktop\project_qualit_dev\target\reports\apidocs\allpackages-index.html = 1796941566682
-C:\Users\chevr\Desktop\project_qualit_dev\target\reports\apidocs\element-list = 1796941566301
-C:\Users\chevr\Desktop\project_qualit_dev\target\reports\apidocs\help-doc.html = 1796941566740
-C:\Users\chevr\Desktop\project_qualit_dev\target\reports\apidocs\index-all.html = 1796941566727
-C:\Users\chevr\Desktop\project_qualit_dev\target\reports\apidocs\index.html = 1796941566647
-C:\Users\chevr\Desktop\project_qualit_dev\target\reports\apidocs\member-search-index.js = 1796941566690
-C:\Users\chevr\Desktop\project_qualit_dev\target\reports\apidocs\module-search-index.js = 1796941566683
-C:\Users\chevr\Desktop\project_qualit_dev\target\reports\apidocs\overview-summary.html = 1796941566735
-C:\Users\chevr\Desktop\project_qualit_dev\target\reports\apidocs\overview-tree.html = 1796941566642
-C:\Users\chevr\Desktop\project_qualit_dev\target\reports\apidocs\package-search-index.js = 1796941566686
-C:\Users\chevr\Desktop\project_qualit_dev\target\reports\apidocs\search.html = 1796941566731
-C:\Users\chevr\Desktop\project_qualit_dev\target\reports\apidocs\tag-search-index.js = 1796941566692
-C:\Users\chevr\Desktop\project_qualit_dev\target\reports\apidocs\type-search-index.js = 1796941566688
+C:\Users\chevr\Desktop\project_qualit_dev\target\reports\apidocs\allclasses-index.html = 1796942164547
+C:\Users\chevr\Desktop\project_qualit_dev\target\reports\apidocs\allpackages-index.html = 1796942164551
+C:\Users\chevr\Desktop\project_qualit_dev\target\reports\apidocs\element-list = 1796942164167
+C:\Users\chevr\Desktop\project_qualit_dev\target\reports\apidocs\help-doc.html = 1796942164607
+C:\Users\chevr\Desktop\project_qualit_dev\target\reports\apidocs\index-all.html = 1796942164593
+C:\Users\chevr\Desktop\project_qualit_dev\target\reports\apidocs\index.html = 1796942164510
+C:\Users\chevr\Desktop\project_qualit_dev\target\reports\apidocs\member-search-index.js = 1796942164563
+C:\Users\chevr\Desktop\project_qualit_dev\target\reports\apidocs\module-search-index.js = 1796942164555
+C:\Users\chevr\Desktop\project_qualit_dev\target\reports\apidocs\overview-summary.html = 1796942164601
+C:\Users\chevr\Desktop\project_qualit_dev\target\reports\apidocs\overview-tree.html = 1796942164500
+C:\Users\chevr\Desktop\project_qualit_dev\target\reports\apidocs\package-search-index.js = 1796942164557
+C:\Users\chevr\Desktop\project_qualit_dev\target\reports\apidocs\search.html = 1796942164598
+C:\Users\chevr\Desktop\project_qualit_dev\target\reports\apidocs\tag-search-index.js = 1796942164566
+C:\Users\chevr\Desktop\project_qualit_dev\target\reports\apidocs\type-search-index.js = 1796942164560
