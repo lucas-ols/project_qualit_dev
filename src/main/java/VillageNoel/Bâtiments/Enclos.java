@@ -18,29 +18,24 @@ public class Enclos extends Batiment{
 			if(!p.estHumanoide()) {
 				if(this.getPersonnagesPresents().isEmpty()) {
 					this.type_creature = p.getClass().getSimpleName();
-					System.out.println("l'enclos est vide, vous pouvez rentrée");
 					return true;
 				}else if(!this.getPersonnagesPresents().isEmpty()){
 					if(this.type_creature.equals(p.getClass().getSimpleName())) {
-						System.out.println("les votre sont deja la, vous pouver rentrée");
 						return true;
 					}else {
-						System.out.println("ce n'est pas vos congenere, l'entrée vous est interdite");
 						return false;
 					}
 				}
 			}
-			System.out.println("seule les creatures peuvent rentrée");
 			return false;
 		}
-		System.out.println("L\'enclos est fermé pour l'instant");
 		return false;
 		
 	}
 
 	@Override
 	public double getProba(){
-		return 0.50;
+		return 0.15 + (this.getPersonnagesPresents().size()/this.getCapaciteAccueil());
 	}
 
 	public boolean estouvert() {

@@ -1,6 +1,7 @@
 package main.java.VillageNoel.Personnage;
 
 import main.java.VillageNoel.Bâtiments.Batiment;
+import main.java.VillageNoel.Enum.Colours;
 import main.java.VillageNoel.Enum.Sexe;
 import main.java.VillageNoel.Interface.Divertir;
 
@@ -30,8 +31,8 @@ public class EnfantVisiteur extends Humanoide implements Divertir {
 	}
 
 	@Override
-	protected int choisirActivitee(Batiment l, String n) {
-		System.out.println(n + " se divertit comme un bon enfant");
+	protected int choisirActivitee(Batiment l, String n, StringBuilder sb) {
+		sb.append("\n\t│   " + Colours.WHITE.getValue() + n + " se divertit comme un bon enfant" + Colours.RESET.getValue());
 		return divertir() * 2;
 	}
 }

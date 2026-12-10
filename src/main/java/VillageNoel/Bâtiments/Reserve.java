@@ -49,7 +49,7 @@ public class Reserve extends Batiment{
 
 	@Override
 	public double getProba(){
-		return 0.00;
+		return 0.001;
 	}
 
 	public void reapprovisionner() {

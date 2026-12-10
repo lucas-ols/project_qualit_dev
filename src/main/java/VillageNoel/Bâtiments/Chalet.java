@@ -15,13 +15,10 @@ public class Chalet extends Batiment{
 		if (p.estHumanoide()) {
 			if(this.getPersonnagesPresents().isEmpty()) {
 				this.sexe = p.getSexe();
-				System.out.println("le chalet est vide, vous pouvez entrer");
 				return true;
 			}else if(this.sexe == p.getSexe()) {
-				System.out.println("c'est bien votre dortoir, bienvenu");
 				return true;
 			}else {
-				System.out.println("ce n'est pas votre dortoir, aurevoir");
 				return false;
 			}
 		}
@@ -30,6 +27,6 @@ public class Chalet extends Batiment{
 
 	@Override
 	public double getProba(){
-		return 0.20;
+		return 0.10 + (this.getPersonnagesPresents().size()/this.getCapaciteAccueil());
 	}
 }

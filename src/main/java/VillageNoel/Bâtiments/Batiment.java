@@ -5,6 +5,7 @@ import java.util.List;
 
 import main.java.VillageNoel.Enum.Nourriture;
 import main.java.VillageNoel.Enum.Proprete;
+import main.java.VillageNoel.Enum.Colours;
 import main.java.VillageNoel.Interface.Comporter;
 import main.java.VillageNoel.Interface.MagieNoel;
 import main.java.VillageNoel.Personnage.Personnage;
@@ -82,7 +83,6 @@ public abstract class Batiment implements MagieNoel{
     
     public boolean peutAccueillir(Personnage p) {
         if (personnages_presents.size() >= capacite_accueil) {
-            System.out.println("Échec : Le bâtiment est complet !");
             return false;
         }else {
         	return accepter(p);
@@ -92,7 +92,6 @@ public abstract class Batiment implements MagieNoel{
     public boolean ajouterPersonnage(Personnage p) {
         if (peutAccueillir(p)) {
         	personnages_presents.add(p);
-            System.out.println(p.getNom() + " est entré dans le bâtiment.");
             return true;
         }
         return false;
@@ -104,10 +103,8 @@ public abstract class Batiment implements MagieNoel{
     }
     
     public void entretien() {
-    	if(this.degre_proprete == Proprete.MAUVAIS && this.personnages_presents.isEmpty() ) {
-    		this.degre_proprete = Proprete.BON;
-    		System.out.println("le batiment a ete entretenu");
-    	}
+        this.degre_proprete = Proprete.BON;
+        System.out.println("le batiment a ete entretenu");
     }
 
     public abstract double getProba();
@@ -130,18 +127,18 @@ public abstract class Batiment implements MagieNoel{
         }
     }
 
-    public void seDivertir(){
+    public void seDivertir(StringBuilder sb){
     	for (Personnage p : personnages_presents) {
-            p.activitee();
+            p.activitee(sb);
         }
 
     }
 
-    public void effetAutomatique() {
+    public void effetAutomatique(StringBuilder sb) {
 		for(Personnage p : this.getPersonnagesPresents()) {
 			if(p instanceof Comporter) {
-				int magieAjoutee = p.activitee();
-                System.out.println(p.getNom() + " gagne " + magieAjoutee + " magie de Noël !");
+				int magieAjoutee = p.activitee(sb);
+                sb.append(Colours.GREEN.getValue()+ p.getNom() + " gagne " + magieAjoutee + " magie de Noël !\n");
 			}
 		}
 	}

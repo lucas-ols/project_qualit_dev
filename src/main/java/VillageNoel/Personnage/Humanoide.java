@@ -25,7 +25,7 @@ public class Humanoide extends Personnage{
 	}
 
 	@Override
-	protected int choisirActivitee(Batiment l, String n) {
+	protected int choisirActivitee(Batiment l, String n, StringBuilder sb) {
 		throw new UnsupportedOperationException("Le personnage ne possède pas de méthode : 'choisirActivitee'");
 	}
 

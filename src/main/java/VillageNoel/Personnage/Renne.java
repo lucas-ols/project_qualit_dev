@@ -1,10 +1,7 @@
 package main.java.VillageNoel.Personnage;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-
 import main.java.VillageNoel.Bâtiments.Batiment;
+import main.java.VillageNoel.Enum.Colours;
 import main.java.VillageNoel.Enum.Sexe;
 import main.java.VillageNoel.Interface.Comporter;
 
@@ -33,9 +30,9 @@ public class Renne extends Creature implements Comporter{
 	}
 
 	@Override
-	protected int choisirActivitee(Batiment l, String n) {
+	protected int choisirActivitee(Batiment l, String n, StringBuilder sb) {
 		if (l.getClass().getSimpleName().equals("AireDeJeux") || l.getClass().getSimpleName().equals("EcoleDeMagie")) {
-			System.out.println(n + " se comporte comme une bonne créature fantastique");
+			sb.append("\n\t│   " + Colours.WHITE.getValue() + n + " se comporte en fantastique" + Colours.RESET.getValue());
 			return seComporter();
 		}
 		return 0;

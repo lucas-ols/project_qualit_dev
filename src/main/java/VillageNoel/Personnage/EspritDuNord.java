@@ -1,6 +1,7 @@
 package main.java.VillageNoel.Personnage;
 
 import main.java.VillageNoel.Bâtiments.Batiment;
+import main.java.VillageNoel.Enum.Colours;
 import main.java.VillageNoel.Enum.Sexe;
 import main.java.VillageNoel.Interface.Comporter;
 
@@ -21,9 +22,9 @@ public class EspritDuNord extends Creature implements Comporter{
 	}
 
 	@Override
-	protected int choisirActivitee(Batiment l, String n) {
+	protected int choisirActivitee(Batiment l, String n, StringBuilder sb) {
 		if ("AireDeJeux".equals(l.getClass().getSimpleName()) || "EcoleDeMagie".equals(l.getClass().getSimpleName())) {
-			System.out.println(n + "se comporte comme une bonne créature fantastique");
+			sb.append("\n\t│   " + Colours.WHITE.getValue() + n + " se comporte comme une bonne créature fantastique" + Colours.RESET.getValue());
 			return seComporter();
 		}
 		return 0;

@@ -21,6 +21,6 @@ public final class MaisonDuPereNoel extends Batiment{
 
 	@Override
 	public double getProba(){
-		return 0.10;
+		return 0.05;
 	}
 }

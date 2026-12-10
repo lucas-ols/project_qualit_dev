@@ -20,10 +20,6 @@ public class PereNoel {
         return instance;
     }
 
-    public void resetActions() {
-        this.actions_restantes = actions_max;
-    }
-
     public int getActionsRestantes() {
         return this.actions_restantes;
     }
@@ -46,6 +42,7 @@ public class PereNoel {
     private static final String GRAY = "\033[0;38;2;79;79;79;49m";
     private static final String WHITE = "\u001B[37m";
     private static final String BOLD = "\u001B[1m";
+    private static final String BLUE = "\u001B[34m";
 
     public void examiner(Batiment b) {
         if (!aDesActions()) {
@@ -90,7 +87,7 @@ public class PereNoel {
         b.entretien();
         main.java.VillageNoel.Enum.Proprete newProprete = b.getDegreProprete();
         System.out.println("\n" + GREEN + " -> " + b.getClass().getSimpleName() + " a été entretenu !" + RESET);
-        System.out.println("   Propreté : " + getPropreteColor(oldProprete.getNom()) + oldProprete.getNom() + RESET + " → " + getPropreteColor(newProprete.getNom()) + newProprete.getNom() + RESET);
+        System.out.println("   Propreté : " + getPropreteColor(oldProprete.getNom()) + oldProprete.getNom() + RESET + " -> " + getPropreteColor(newProprete.getNom()) + newProprete.getNom() + RESET);
     }
 
     public boolean transferer(Personnage p, Batiment src, Batiment dest) {
@@ -119,7 +116,6 @@ public class PereNoel {
     }
 
     public void passerTour() {
-        this.actions_restantes = 0;
         System.out.println(YELLOW + "   Le Père Noël passe son tour. À vous de jouer au prochain tour !" + RESET);
     }
 
@@ -127,11 +123,11 @@ public class PereNoel {
         System.out.println("\n" + BOLD + GRAY + "╔══════════════════════════════════════════════════════════════════════╗" + RESET);
         System.out.println(BOLD + GRAY + "║" + RESET + "                    " + BOLD + WHITE + "MENU DU PÈRE NOËL" + RESET + "                                 " + BOLD + GRAY + "║" + RESET);
         System.out.println(BOLD + GRAY + "╠══════════════════════════════════════════════════════════════════════╣" + RESET);
-        System.out.println(GRAY + "║" + RESET + "  " + GRAY + "Actions restantes : " + GREEN + this.actions_restantes + "/" + this.actions_max + RESET + "                                             " + GRAY + "║" + RESET);
+        System.out.println(GRAY + "║" + RESET + "  " + WHITE + "Actions restantes : " + GREEN + this.actions_restantes + "/" + this.actions_max + RESET + "                                             " + GRAY + "║" + RESET);
         System.out.println(BOLD + GRAY + "╠══════════════════════════════════════════════════════════════════════╣" + RESET);
         System.out.println(GRAY + "║" + RESET + "  " + YELLOW + "1. Examiner un bâtiment" + RESET +"                                             " + GRAY + "║" + RESET);
         System.out.println(GRAY + "║" + RESET + "  " + GREEN + "2. Entretenir un bâtiment" + RESET + "                                           " + GRAY + "║" + RESET);
-        System.out.println(GRAY + "║" + RESET + "  " + GRAY + "3. Transférer un personnage" + RESET + "                                         " + GRAY + "║" + RESET);
+        System.out.println(GRAY + "║" + RESET + "  " + BLUE + "3. Transférer un personnage" + RESET + "                                         " + GRAY + "║" + RESET);
         System.out.println(GRAY + "║" + RESET + "  " + RED +    "4. Passer son tour" + RESET + "                                                  " + GRAY + "║" + RESET);
         System.out.println(BOLD + GRAY + "╚══════════════════════════════════════════════════════════════════════╝" + RESET);
         
@@ -147,11 +143,10 @@ public class PereNoel {
     }
 
     public void jouerTour(ArrayList<Batiment> batiments, Scanner scanner) {
-        resetActions();
         
         System.out.println("\n" + BOLD + GRAY + "╔══════════════════════════════════════════════════════════════════════╗" + RESET);
         System.out.println(BOLD + GRAY + "║" + RESET + "                    " + BOLD + WHITE + "TOUR DU PÈRE NOËL" + RESET + "                                 " + BOLD + GRAY + "║" + RESET);
-        System.out.println(BOLD + GRAY + "║" + RESET + "               Vous avez " + GREEN + this.actions_max + " actions" + RESET + " pour gérer le village.             " + BOLD + GRAY + "║" + RESET);
+        System.out.println(BOLD + GRAY + "║" + WHITE + "               Vous avez " + GREEN + this.actions_max + " actions" + RESET + " pour gérer le village.             " + BOLD + GRAY + "║" + RESET);
         System.out.println(BOLD + GRAY + "╚══════════════════════════════════════════════════════════════════════╝" + RESET);
         
         while (aDesActions()) {
@@ -220,8 +215,7 @@ public class PereNoel {
                             System.out.println("Personnages dans " + src.getClass().getSimpleName() + ":");
                             List<Personnage> personnages = src.getPersonnagesPresents();
                             for (int i = 0; i < personnages.size(); i++) {
-                                System.out.println((i + 1) + ". " + personnages.get(i).getNom() + 
-                                                 " (" + personnages.get(i).getClass().getSimpleName() + ")");
+                                System.out.println((i + 1) + ". " + personnages.get(i).getNom() + " (" + personnages.get(i).getClass().getSimpleName() + ")");
                             }
                             System.out.print("Sélectionnez un personnage (1-" + personnages.size() + ") : ");
                             if (scanner.hasNextInt()) {
@@ -230,11 +224,14 @@ public class PereNoel {
                                 if (persoIdx >= 0 && persoIdx < personnages.size()) {
                                     Personnage p = personnages.get(persoIdx);
                                     
-                                    System.out.println("Sélectionnez le bâtiment destination :");
+                                    System.out.println("Sélectionnez le bâtiment destination : ");
+
                                     for (int i = 0; i < batiments.size(); i++) {
                                         System.out.println((i + 1) + ". " + batiments.get(i).getClass().getSimpleName());
                                     }
+
                                     System.out.print("Destination (1-" + batiments.size() + ") : ");
+                                    
                                     if (scanner.hasNextInt()) {
                                         int destIdx = scanner.nextInt() - 1;
                                         scanner.nextLine();
@@ -269,12 +266,12 @@ public class PereNoel {
                     break;
                     
                 default:
-                    System.out.println(RED + "❌ Choix invalide. Veuillez entrer un nombre entre 1 et 4." + RESET);
+                    System.out.println(RED + "! Choix invalide. Veuillez entrer un nombre entre 1 et 4. !" + RESET);
             }
         }
         
         if (!aDesActions()) {
-            System.out.println("\n" + YELLOW + "✨ Fin de votre tour. Le village continue son évolution..." + RESET);
+            System.out.println("\n" + YELLOW + "* Fin de votre tour. Le village continue son évolution... *" + RESET);
         }
     }
 }

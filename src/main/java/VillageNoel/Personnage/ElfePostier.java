@@ -1,6 +1,7 @@
 package main.java.VillageNoel.Personnage;
 
 import main.java.VillageNoel.Bâtiments.Batiment;
+import main.java.VillageNoel.Enum.Colours;
 import main.java.VillageNoel.Enum.Sexe;
 import main.java.VillageNoel.Interface.Travailleur;
 
@@ -29,9 +30,9 @@ public class ElfePostier extends Humanoide implements Travailleur {
 	}
 
 	@Override
-	protected int choisirActivitee(Batiment l, String n) {
+	protected int choisirActivitee(Batiment l, String n, StringBuilder sb) {
 		if (l.getClass().getSimpleName().equals("BureauDePoste")) {
-			System.out.println(n + " commence a travailler");
+			sb.append("\n\t│   " + Colours.WHITE.getValue() + n + " commence a travailler" + Colours.RESET.getValue());
 			return travailler();
 		}
 		return 0;
