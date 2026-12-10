@@ -14,3 +14,6 @@ Le projet R3.04 est de construire une simulation d'un jeu s'apparentant à un "l
 - Lancement des intéractions et effets automatiques
 - Tour du père Noël (vous)
 - Vérifications de la condition gagnante/perdante
+
+### Plan du jeu
+[![Architecture diagram of lucas-ols/project_qualit_dev](https://gitdiagram.com/lucas-ols/project_qualit_dev/diagram.png)](https://gitdiagram.com/lucas-ols/project_qualit_dev?utm_source=readme&utm_medium=picture)
