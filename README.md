@@ -1,6 +1,7 @@
 # Projet R3.04 - Simulation de village du Père Noël
 ## Le projet
 Le projet R3.04 est de construire une simulation d'un jeu s'apparentant à un "loup garou" de noël. L'objectif ici est d'apprendre la qualité de développement au travers d'un jeu à construire de A à Z.
+Ce projet à été développé par *Lucas Ols, Lilian Chevremont et William Seiller.*
 
 ## Conventions
 - Classes = PascalCase.
