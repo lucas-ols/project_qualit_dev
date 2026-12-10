@@ -8,7 +8,7 @@ public enum Proprete {
 
     private final String etat;
 
-    Propreter(String etat) {
+    Proprete(String etat) {
         this.etat = etat;
     }
 

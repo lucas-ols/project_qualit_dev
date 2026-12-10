@@ -15,16 +15,14 @@ public class Chalet extends Batiment{
 		if (p.estHumanoide()) {
 			if(this.getPersonnagesPresents().isEmpty()) {
 				this.sexe = p.getSexe();
-				System.out.println("l'enclos est vide, vous pouvez rentrée");
+				System.out.println("le chalet est vide, vous pouvez entrer");
 				return true;
-			}else if(!this.getPersonnagesPresents().isEmpty()){
-				if(this.sexe == p.getSexe()) {
-					System.out.println("c'est bien votre dortoir, bienvenu");
-					return true;
-				}else {
-					System.out.println("ce n'est pas votre dortoir, aurevoir");
-					return false;
-				}
+			}else if(this.sexe == p.getSexe()) {
+				System.out.println("c'est bien votre dortoir, bienvenu");
+				return true;
+			}else {
+				System.out.println("ce n'est pas votre dortoir, aurevoir");
+				return false;
 			}
 		}
 		return false;
