@@ -3,15 +3,17 @@ package main.java.VillageNoel.Bâtiments;
 import java.util.ArrayList;
 import java.util.List;
 
-import main.java.VillageNoel.Enum.Propreter;
+import main.java.VillageNoel.Enum.Nourriture;
+import main.java.VillageNoel.Enum.Proprete;
+import main.java.VillageNoel.Interface.Comporter;
 import main.java.VillageNoel.Interface.MagieNoel;
-import main.java.VillageNoel.Personage.Personnage;
+import main.java.VillageNoel.Personnage.Personnage;
 
 public abstract class Batiment implements MagieNoel{
     
     private double superficie;
     private int capacite_accueil;
-    private Propreter degre_proprete;
+    private Proprete degre_proprete;
     private Boolean interieur;
     private List<Personnage> personnages_presents;
 
@@ -42,6 +44,11 @@ public abstract class Batiment implements MagieNoel{
     public List<Personnage> getPersonnagesPresents(){
         return this.personnages_presents;
     }
+
+    public boolean peutConsommer(Nourriture plat){
+        System.out.println(this.getClass().getSimpleName() + " : n'est pas un lieu ou vous pouvez manger");
+        return false;
+    }
     
     @Override
 	public int getTotalMagieNoel() {
@@ -53,7 +60,7 @@ public abstract class Batiment implements MagieNoel{
 	}
     
     public void afficherInfos() {
-        System.out.println("=== INFORMATIONS DU BÂTIMENT ===");
+        System.out.println("═════════════════ INFORMATIONS DU BÂTIMENT ═════════════════");
         System.out.println("- Superficie : " + this.getSuperficie() + " m²");
         System.out.println("- Capacité d'accueil : " + this.getCapaciteAccueil() + " personnes");
         System.out.println("- Degré de propreté : " + this.getDegreProprete());
@@ -68,7 +75,7 @@ public abstract class Batiment implements MagieNoel{
                 System.out.println("  * " + p.getNom() + " (Sexe: " + p.getSexe() +"Âge: " + p.getAge() + ", Magie de Noël: " + p.getMagieNoel() + ")");
             }
         }
-        System.out.println("================================");
+        System.out.println("════════════════════════════════════════════════════════════");
     }
 
     public abstract Boolean accepter(Personnage p);
@@ -127,5 +134,14 @@ public abstract class Batiment implements MagieNoel{
         }
 
     }
+
+    public void effetAutomatique() {
+		for(Personnage p : this.getPersonnagesPresents()) {
+			if(p instanceof Comporter) {
+				int magieAjoutee = p.activitee();
+                System.out.println(p.getNom() + " gagne " + magieAjoutee + " magie de Noël !");
+			}
+		}
+	}
 
 }

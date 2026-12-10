@@ -1,6 +1,8 @@
 package main.java.VillageNoel.Bâtiments;
 
-import main.java.VillageNoel.Personage.Personnage;
+import main.java.VillageNoel.Interface.Comporter;
+import main.java.VillageNoel.Personnage.Creature;
+import main.java.VillageNoel.Personnage.Personnage;
 
 public class AireDeJeux extends Batiment{
 	
@@ -17,5 +19,7 @@ public class AireDeJeux extends Batiment{
 	public double getProba(){
 		return 0.75;
 	}
+
+
 }
 
